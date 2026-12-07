@@ -1,9 +1,38 @@
 ---
 name: commit-message
-description: Write Git commit messages in the house format (type, imperative subject, ticket code). Use whenever creating or amending a commit, or when asked for a commit message.
+description: Name Git branches, commits and pull requests in the house format (feature/fix/docs/chore branches; feat/fix/docs/chore commit and PR titles with a ticket). Use whenever creating a branch, creating or amending a commit, opening or renaming a pull request, or when asked for any of these names.
 ---
 
-# Commit messages
+# Branches, commits and pull requests
+
+One convention for all three, so the history reads the same everywhere.
+
+## Types
+
+| Change | Branch prefix | Commit / PR type |
+|---|---|---|
+| New behavior or capability | `feature/` | `feat` |
+| Bug fix | `fix/` | `fix` |
+| Documentation only | `docs/` | `docs` |
+| Maintenance: dependencies, config, refactors, CI | `chore/` | `chore` |
+
+No other types. When a change mixes several, use the most significant one
+(`feat` > `fix` > `chore` > `docs`), or split it.
+
+## Branches
+
+```
+<prefix><ticket>-<short-kebab-description>
+```
+
+- `feature/ABC-123-retry-upload` (work)
+- `fix/12-homebrew-untrusted-taps` (personal, issue #12)
+- `docs/new-machine-steps` (no ticket)
+
+Lowercase, words joined by `-`, at most about five words. Never commit directly
+to `main`.
+
+## Commits
 
 Format of the subject line:
 
@@ -12,8 +41,6 @@ Format of the subject line:
 ```
 
 Example: `fix: Retry upload on timeout (ABC-123)`
-
-## Rules
 
 1. **Type** is one of `feat`, `fix`, `docs`, `chore`, followed by a colon and a
    space.
@@ -26,6 +53,17 @@ Example: `fix: Retry upload on timeout (ABC-123)`
 6. If more explanation is needed, leave a blank line after the subject and add a
    body wrapped at 72 characters. Explain what changed and **why**, not how.
 7. One logical change per commit.
+
+## Pull requests
+
+- **Title**: exactly the commit format above, `<type>: <Imperative phrase>
+  (<ticket>)`. Pull requests are squash-merged and the title becomes the commit
+  on `main`, so it must follow the commit rules.
+- The type matches the branch prefix: a `feature/` branch opens a `feat:` pull
+  request.
+- **Body**: `## Why` (the problem), `## What` (the change), `## Checks` (what
+  was run and its result, including what failed or was not run).
+- One logical change per pull request.
 
 ## Finding the ticket
 
@@ -40,5 +78,6 @@ Example: `fix: Retry upload on timeout (ABC-123)`
 
 ## Do not
 
-- Do not put secrets, credentials or internal URLs in a message.
+- Do not put secrets, credentials or internal URLs in a branch name, message or
+  pull request.
 - Do not add attribution lines unless the environment explicitly requires them.

@@ -26,12 +26,10 @@ To use the same skills at work, clone this public repository inside WSL (or copy
 `skills/`) and run the installer. Skills here must never contain company
 information.
 
-## Commit messages
+## Branches, commits and pull requests
 
-The `commit-message` skill holds the convention: `type: Imperative subject
-(ticket)`, with `feat`, `fix`, `docs` or `chore`, a description of at most 50
-characters, and the ticket at the end. At work the ticket key comes from the
-branch name; in personal projects it is the GitHub issue number, `(#12)`.
+The `commit-message` skill holds the naming convention, so every agent names
+things the same way. Summary in [git.md](git.md#naming).
 
 ## MCP servers
 
