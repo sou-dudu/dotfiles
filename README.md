@@ -16,7 +16,7 @@ reproducible on a new machine with one command.
 | **Shared skills** | One `skills/` folder linked into Claude Code and OpenCode, so changing tool costs nothing; includes the commit-message convention. [Details](docs/ai-agents.md) |
 | **Xcode + SwiftLint** | iOS app development, kept in a separate `Brewfile.ios` so it never affects other setups. [Details](docs/ios.md) |
 | **Terraform, kubectl, helm** | Daily infrastructure and CI/CD work. |
-| **Tailscale** | Private access to the Mac mini from other devices, with nothing exposed to the internet. |
+| **Tailscale** | One private network for the laptop, the Mac mini and the PC, with nothing exposed to the internet. [Details](docs/tailscale.md) |
 | **VS Code (Vim keys) + Neovim** *(planned)* | One editing model: VS Code for daily work, Neovim for quick edits. |
 
 ## New machine
