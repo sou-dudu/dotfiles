@@ -86,6 +86,26 @@ GIT_TERMINAL_PROMPT=0 git ls-remote origin
 An old `github.com` entry may remain in the macOS keychain; it is no longer used
 and can be deleted from Keychain Access.
 
+## Naming
+
+| Change | Branch | Commit and PR title |
+|---|---|---|
+| New behavior | `feature/<ticket>-<slug>` | `feat: Add retry on upload (#12)` |
+| Bug fix | `fix/<ticket>-<slug>` | `fix: Retry upload on timeout (#12)` |
+| Docs only | `docs/<ticket>-<slug>` | `docs: Explain new Mac steps (#12)` |
+| Maintenance | `chore/<ticket>-<slug>` | `chore: Bump Terraform to 1.15 (#12)` |
+
+- Only these four types.
+- Imperative subject with a capital letter, at most 50 characters before the
+  ticket, and no final period.
+- The ticket goes last: the work ticket key or the GitHub issue `(#12)`.
+- Pull requests are squash-merged, so the PR title becomes the commit on `main`
+  and follows the same format.
+- PR body: `## Why`, `## What`, `## Checks`.
+
+The full rules, which agents also follow, are in
+[`skills/commit-message`](../skills/commit-message/SKILL.md).
+
 ## Not covered here
 
 Per-identity SSH keys and commit signing.
