@@ -40,6 +40,7 @@ cask "wezterm"
 cask "visual-studio-code"
 cask "1password-cli"
 cask "claude"
+cask "claude-code"  # Claude Code CLI (`claude`)
 cask "google-chrome"
 cask "obsidian"
 cask "telegram"
