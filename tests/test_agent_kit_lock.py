@@ -19,7 +19,9 @@ from agent_kit_lock import tracked_tree_sha256  # noqa: E402
 class AgentKitLockInstallTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
+        # macOS hands out /var/..., a symlink to /private/var; the installer
+        # rightly refuses symlinked parents, so use the real path.
+        self.root = Path(self.temporary.name).resolve()
         self.agent_kit = self.root / "agent-kit"
         self.home = self.root / "home"
         self.home.mkdir()

@@ -31,7 +31,7 @@ brew "go"
 brew "pyenv"
 
 # Utilities
-brew "p7zip"
+brew "p7zip"     # also extracts .rar (the rar cask was disabled by Homebrew)
 brew "poppler"
 brew "nmap"      # network troubleshooting
 
@@ -45,4 +45,3 @@ cask "google-chrome"
 cask "obsidian"
 cask "telegram"
 cask "vlc"
-cask "rar"
