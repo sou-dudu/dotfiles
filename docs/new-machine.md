@@ -1,65 +1,48 @@
 # New Mac
 
-From a factory-fresh Mac to a working setup. Everything except the manual steps
-below is done by `bootstrap.sh`.
+From a factory-fresh Mac to a working setup. Everything except the logins in
+step 2 is done by `bootstrap.sh`.
 
-## 1. Prerequisites
-
-A new Mac has neither `git` nor `python3`, and the repository needs both: `git`
-to clone it and `python3` for the installers in `scripts/`. Both come with the
-Command Line Tools:
+## 1. Install: three commands
 
 ```bash
-xcode-select --install
+xcode-select --install     # git and python3; wait for the dialog to finish
+git clone https://github.com/sou-dudu/dotfiles.git ~/Projects/dotfiles
+~/Projects/dotfiles/bootstrap.sh --apply
 ```
 
-Then install Homebrew from <https://brew.sh>. `bootstrap.sh` checks for both but
-installs neither, so you can read the official Homebrew installer before running
-it.
+Then load the new shell: `exec zsh -l` (or open a new terminal).
 
-The Homebrew installer ends by asking you to add `brew shellenv` to
-`~/.zprofile`. You can skip that: `bootstrap.sh` finds Homebrew on its own, and
-`--apply` links `zsh/zprofile` to `~/.zprofile`, which does the same in every
-new shell. If you already added the line, the old `~/.zprofile` is backed up.
+`--apply` does everything else, in order: installs Homebrew with the official
+installer if it is missing, trusts the two third-party tap formulae the
+`Brewfile` names (OpenCode, Terraform), installs the `Brewfile`, and links the
+WezTerm, skills, zsh, Starship and Git configuration. It asks for your password
+once or twice (Homebrew and apps); that is expected.
 
-## 2. Clone and preview
+Run `~/Projects/dotfiles/bootstrap.sh` without `--apply` first to see what it
+would do; it changes nothing.
 
-```bash
-mkdir -p ~/Projects && cd ~/Projects
-git clone https://github.com/sou-dudu/dotfiles.git
-cd dotfiles
-./bootstrap.sh
-```
+### Do not
 
-Without arguments the script changes nothing. It lists the Homebrew packages
-that are missing or outdated and the links it would create. On a Mac that
-already has some of them, `--apply` also upgrades the outdated ones. Existing files are backed up as
-`*.backup-<timestamp>`, never deleted.
+These are the steps that broke the last install:
 
-## 3. Apply
+- **Do not install Claude Code with `curl … claude.ai/install.sh`.** It comes
+  with the `Brewfile`. A second copy lands in `~/.local/bin`, which wins on
+  `PATH`, and you end up running a different version than Homebrew updates.
+  `bootstrap.sh` warns if it finds one, with the command to remove it.
+- **Do not add the `brew shellenv` line** the Homebrew installer suggests. The
+  linked `~/.zprofile` already does it (an old `~/.zprofile` is backed up).
+- **Do not clone again** if `~/Projects/dotfiles` exists: `git clone` refuses.
+  Update instead: `git -C ~/Projects/dotfiles pull --ff-only`.
+- **Do not install apps by hand first** (Claude, Chrome, …). If you did,
+  `brew bundle` adopts them and asks for your password; that is fine.
 
-```bash
-./bootstrap.sh --apply
-```
+Re-running `bootstrap.sh --apply` is always safe: existing files are backed up
+as `*.backup-<timestamp>`, never deleted, and installed packages are skipped
+(outdated ones are upgraded). Machine-specific settings go in `~/.zshrc.local`
+and `~/.zprofile.local`, which are never tracked.
 
-This installs the `Brewfile` and links the WezTerm, skills, zsh (`~/.zshrc` and
-`~/.zprofile`), Starship and Git configuration. An existing `~/.zshrc` or
-`~/.zprofile` is moved aside as `*.backup-<date>`. Machine-specific settings go
-in `~/.zshrc.local` and `~/.zprofile.local`, which are never tracked. Your Git
-identity is not in the repository: see [git.md](git.md).
-
-Open a new terminal afterwards so Homebrew, Starship and pyenv are loaded.
-
-### Apps already installed by hand
-
-`brew bundle` refuses to overwrite an app that was installed outside Homebrew.
-On a Mac that already has them, let Homebrew take ownership once:
-
-```bash
-brew install --cask --adopt claude google-chrome obsidian telegram vlc
-```
-
-## 4. Manual steps
+## 2. Manual steps
 
 These are deliberately not scripted: they involve credentials, and this
 repository never stores credential values.

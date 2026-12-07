@@ -22,14 +22,12 @@ reproducible on a new machine with one command.
 ## New machine
 
 ```bash
+xcode-select --install
 git clone https://github.com/sou-dudu/dotfiles.git ~/Projects/dotfiles
-cd ~/Projects/dotfiles
-./bootstrap.sh          # preview, changes nothing
-./bootstrap.sh --apply  # install and link
-./bootstrap.sh --ios    # also cover iOS tools (combine with --apply)
+~/Projects/dotfiles/bootstrap.sh --apply   # without --apply: preview only
 ```
 
-Prerequisites and manual login steps: [docs/new-machine.md](docs/new-machine.md).
+What not to do, and the manual login steps: [docs/new-machine.md](docs/new-machine.md).
 
 ## Rules
 
