@@ -28,6 +28,23 @@ if [ "$(uname -s)" != "Darwin" ]; then
   exit 1
 fi
 
+if ! xcode-select -p >/dev/null 2>&1; then
+  echo "ERROR: the Command Line Tools are not installed (they provide git and python3)." >&2
+  echo "Run 'xcode-select --install', then run this script again." >&2
+  exit 1
+fi
+
+# Right after installing Homebrew, the current shell does not have it on PATH
+# yet (the linked ~/.zprofile only takes effect in new shells), so look for it.
+if ! command -v brew >/dev/null 2>&1; then
+  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$brew_bin" ]; then
+      eval "$("$brew_bin" shellenv)"
+      break
+    fi
+  done
+fi
+
 if ! command -v brew >/dev/null 2>&1; then
   echo "ERROR: Homebrew is not installed." >&2
   echo "Install it from https://brew.sh, then run this script again." >&2

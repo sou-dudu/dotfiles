@@ -1,0 +1,16 @@
+# Login zsh configuration. Linked to ~/.zprofile by scripts/install_shell.py.
+# Machine-specific login settings go in ~/.zprofile.local, which is never
+# tracked.
+
+# Put Homebrew on PATH. It lives in /opt/homebrew on Apple Silicon and in
+# /usr/local on Intel; the Homebrew installer asks you to add this by hand, so
+# it is kept here instead and works on any Mac.
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [ -x "$brew_bin" ]; then
+    eval "$("$brew_bin" shellenv)"
+    break
+  fi
+done
+unset brew_bin
+
+[ -r "$HOME/.zprofile.local" ] && source "$HOME/.zprofile.local"
