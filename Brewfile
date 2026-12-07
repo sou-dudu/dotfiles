@@ -3,6 +3,7 @@
 
 # Taps
 tap "anomalyco/tap"
+tap "hashicorp/tap"  # Terraform left homebrew-core after its licence change
 
 # Shell and Git
 brew "git"
@@ -19,6 +20,7 @@ brew "fileicon"  # sets the custom WezTerm icon
 brew "anomalyco/tap/opencode"
 
 # Infrastructure and Kubernetes
+brew "hashicorp/tap/terraform"
 brew "helm"
 brew "kubernetes-cli"
 brew "kubectx"
@@ -38,6 +40,7 @@ cask "wezterm"
 cask "visual-studio-code"
 cask "1password-cli"
 cask "claude"
+cask "claude-code"  # Claude Code CLI (`claude`)
 cask "google-chrome"
 cask "obsidian"
 cask "telegram"

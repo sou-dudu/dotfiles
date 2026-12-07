@@ -10,6 +10,9 @@ dotfiles_zsh="${${(%):-%x}:A:h}"
 
 export PATH="$HOME/.local/bin:$PATH"
 
+# Python versions managed by pyenv (installed by the Brewfile).
+command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init - zsh)"
+
 # Prompt (path, Git status, icons), configured in starship/starship.toml.
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 

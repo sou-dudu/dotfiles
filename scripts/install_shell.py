@@ -18,6 +18,7 @@ def main() -> int:
     target_home = Path.home()
     links = (
         (ROOT / "zsh" / "zshrc", target_home / ".zshrc"),
+        (ROOT / "zsh" / "zprofile", target_home / ".zprofile"),
         (ROOT / "git" / "config", target_home / ".config" / "git" / "config"),
         (
             ROOT / "starship" / "starship.toml",

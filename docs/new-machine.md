@@ -5,12 +5,22 @@ below is done by `bootstrap.sh`.
 
 ## 1. Prerequisites
 
+A new Mac has neither `git` nor `python3`, and the repository needs both: `git`
+to clone it and `python3` for the installers in `scripts/`. Both come with the
+Command Line Tools:
+
 ```bash
 xcode-select --install
 ```
 
-Install Homebrew from <https://brew.sh>. `bootstrap.sh` checks for it but does
-not install it, so you can read the official installer before running it.
+Then install Homebrew from <https://brew.sh>. `bootstrap.sh` checks for both but
+installs neither, so you can read the official Homebrew installer before running
+it.
+
+The Homebrew installer ends by asking you to add `brew shellenv` to
+`~/.zprofile`. You can skip that: `bootstrap.sh` finds Homebrew on its own, and
+`--apply` links `zsh/zprofile` to `~/.zprofile`, which does the same in every
+new shell. If you already added the line, the old `~/.zprofile` is backed up.
 
 ## 2. Clone and preview
 
@@ -32,9 +42,13 @@ already has some of them, `--apply` also upgrades the outdated ones. Existing fi
 ./bootstrap.sh --apply
 ```
 
-This installs the `Brewfile` and links the WezTerm, skills, zsh and Git
-configuration. An existing `~/.zshrc` is moved aside as `~/.zshrc.backup-<date>`.
-Your Git identity is not in the repository: see [git.md](git.md).
+This installs the `Brewfile` and links the WezTerm, skills, zsh (`~/.zshrc` and
+`~/.zprofile`), Starship and Git configuration. An existing `~/.zshrc` or
+`~/.zprofile` is moved aside as `*.backup-<date>`. Machine-specific settings go
+in `~/.zshrc.local` and `~/.zprofile.local`, which are never tracked. Your Git
+identity is not in the repository: see [git.md](git.md).
+
+Open a new terminal afterwards so Homebrew, Starship and pyenv are loaded.
 
 ### Apps already installed by hand
 
