@@ -24,7 +24,6 @@ brew "hashicorp/tap/terraform"
 brew "helm"
 brew "kubernetes-cli"
 brew "kubectx"
-brew "tailscale"
 
 # Languages
 brew "go"
@@ -38,6 +37,7 @@ brew "nmap"      # network troubleshooting
 # Applications
 cask "wezterm"
 cask "visual-studio-code"
+cask "tailscale-app"  # private network between my Macs and PC; see docs/tailscale.md
 cask "1password-cli"
 cask "claude"
 cask "claude-code"  # Claude Code CLI (`claude`)
