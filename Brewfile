@@ -18,6 +18,7 @@ brew "fileicon"  # sets the custom WezTerm icon
 
 # Agents
 brew "anomalyco/tap/opencode"
+cask "t3-code"  # one window for Claude Code, OpenCode and other agents; see docs/ai-agents.md
 
 # Infrastructure and Kubernetes
 brew "hashicorp/tap/terraform"
