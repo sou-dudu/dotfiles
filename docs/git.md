@@ -88,19 +88,17 @@ and can be deleted from Keychain Access.
 
 ## Naming
 
-| Change | Branch | Commit and PR title |
-|---|---|---|
-| New behavior | `feature/<ticket>-<slug>` | `feat: Add retry on upload (#12)` |
-| Bug fix | `fix/<ticket>-<slug>` | `fix: Retry upload on timeout (#12)` |
-| Docs only | `docs/<ticket>-<slug>` | `docs: Explain new Mac steps (#12)` |
-| Maintenance | `chore/<ticket>-<slug>` | `chore: Bump Terraform to 1.15 (#12)` |
+| Change | Branch | Commit | Pull request title |
+|---|---|---|---|
+| New behavior | `feature/<slug>` | `feat: Add exam mode` | `Feature/Add exam mode` |
+| Bug fix | `hotfix/<slug>` | `fix: Keep progress on sync` | `Hotfix/Keep progress on sync` |
+| Docs only | `docs/<slug>` | `docs: Explain how to restore` | `Docs/Explain how to restore` |
+| Maintenance | `chore/<slug>` | `chore: Update Node to 24` | `Chore/Update Node to 24` |
 
-- Only these four types.
-- Imperative subject with a capital letter, at most 50 characters before the
-  ticket, and no final period.
-- The ticket goes last: the work ticket key or the GitHub issue `(#12)`.
-- Pull requests are squash-merged, so the PR title becomes the commit on `main`
-  and follows the same format.
+- Imperative verb, capital letter, no final period.
+- The whole commit subject fits in 50 characters.
+- No ticket codes in personal repositories.
+- Pull requests use a merge commit, so the commits stay on `main`.
 - PR body: `## Why`, `## What`, `## Checks`.
 
 The full rules, which agents also follow, are in
